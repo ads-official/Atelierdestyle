@@ -18,8 +18,6 @@ import { HERO_SLIDES, CATEGORIES, PRODUCTS, INSTAGRAM_POSTS } from '@/data/mockD
 import { CartItem, Product } from '@/types/store';
 
 export default function Home() {
-  const [announcementVisible, setAnnouncementVisible] = useState(true);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -92,22 +90,18 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1A1A1A] font-sans antialiased selection:bg-[#F5E5DC] selection:text-[#1A1A1A]">
-      <AnnouncementBar
-        visible={announcementVisible}
-        onClose={() => setAnnouncementVisible(false)}
-      />
+      <AnnouncementBar visible={true} onClose={() => {}} />
 
       <Navbar
         totalCartCount={totalCartCount}
         wishlistCount={wishlist.length}
-        onOpenMobileMenu={() => setMobileMenuOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenAccount={() => setAccountOpen(true)}
         onOpenCart={() => setCartOpen(true)}
         onOpenWishlist={() => alert(`You have ${wishlist.length} items saved in your wishlist.`)}
       />
 
-      <main>
+      <main className="relative z-0 -mt-16 sm:-mt-20">
         <HeroSlider slides={HERO_SLIDES} />
         <Categories categories={CATEGORIES} />
         <ProductShowcase
@@ -124,31 +118,39 @@ export default function Home() {
 
       <Footer />
 
-      <CartDrawer
-        isOpen={cartOpen}
-        onClose={() => setCartOpen(false)}
-        cart={cart}
-        upsellProducts={PRODUCTS.slice(2, 4)}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveFromCart}
-        onAddToCart={handleAddToCart}
-      />
+      {cartOpen && (
+        <CartDrawer
+          isOpen={cartOpen}
+          onClose={() => setCartOpen(false)}
+          cart={cart}
+          upsellProducts={PRODUCTS.slice(2, 4)}
+          onUpdateQty={handleUpdateQty}
+          onRemoveItem={handleRemoveFromCart}
+          onAddToCart={handleAddToCart}
+        />
+      )}
 
-      <QuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-        onAddToCart={handleAddToCart}
-      />
+      {quickViewProduct && (
+        <QuickViewModal
+          product={quickViewProduct}
+          onClose={() => setQuickViewProduct(null)}
+          onAddToCart={handleAddToCart}
+        />
+      )}
 
-      <SearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-      />
+      {searchOpen && (
+        <SearchModal
+          isOpen={searchOpen}
+          onClose={() => setSearchOpen(false)}
+        />
+      )}
 
-      <AccountModal
-        isOpen={accountOpen}
-        onClose={() => setAccountOpen(false)}
-      />
+      {accountOpen && (
+        <AccountModal
+          isOpen={accountOpen}
+          onClose={() => setAccountOpen(false)}
+        />
+      )}
     </div>
   );
 }

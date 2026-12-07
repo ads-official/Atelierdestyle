@@ -1,109 +1,167 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HeroSlide } from '@/types/store';
 
-interface HeroSliderProps {
-  slides: HeroSlide[];
+interface ExtendedHeroSlide extends HeroSlide {
+  mobileImage?: string;
 }
+
+interface HeroSliderProps {
+  slides: ExtendedHeroSlide[];
+}
+
+// Phone ke liye alag vertical/portrait editorial fashion slides
+const MOBILE_SLIDES: ExtendedHeroSlide[] = [
+  {
+    id: 101,
+    tag: "",
+    title: "Sculpted Silence. Pure Form.",
+    subtitle: "Architectural silhouettes tailored in heavy combed French terry and raw organic cotton.",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+    ctaPrimary: "Shop Collection",
+    ctaSecondary: "The Atelier"
+  },
+  {
+    id: 102,
+    tag: "The Minimalist Edit",
+    title: "Effortless Everyday Luxury.",
+    subtitle: "Precision-cut essentials engineered for drape, breathability, and timeless wear.",
+    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85",
+    ctaPrimary: "Explore Capsule",
+    ctaSecondary: "Fabric Craft"
+  },
+  {
+    id: 103,
+    tag: "Limited Release",
+    title: "Monochrome & Earth Tones.",
+    subtitle: "Small-batch garments crafted with custom-milled fabrics and refined detailing.",
+    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+    ctaPrimary: "Discover Now",
+    ctaSecondary: "Lookbook"
+  }
+];
 
 export const HeroSlider: React.FC<HeroSliderProps> = ({ slides }) => {
   const [activeHero, setActiveHero] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
+  // Detect Desktop vs Mobile screen
   useEffect(() => {
+    const checkScreen = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkScreen();
+    window.addEventListener('resize', checkScreen);
+    return () => window.removeEventListener('resize', checkScreen);
+  }, []);
+
+  const currentSlides = isMobile ? MOBILE_SLIDES : slides;
+
+  // Reset index if slide count differs between desktop & mobile
+  useEffect(() => {
+    setActiveHero(0);
+  }, [isMobile]);
+
+  // Auto-slide every 5.5 seconds
+  useEffect(() => {
+    if (!currentSlides.length) return;
     const timer = setInterval(() => {
-      setActiveHero((prev) => (prev + 1) % slides.length);
-    }, 6000);
+      setActiveHero((prev) => (prev + 1) % currentSlides.length);
+    }, 5500);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [currentSlides.length]);
 
   return (
-    <section className="relative h-[82vh] min-h-[560px] max-h-[820px] overflow-hidden bg-[#1A1A1A]">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            activeHero === index ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
-          }`}
-        >
-          <img
-            src={slide.image}
-            alt={slide.title}
-            className={`w-full h-full object-cover object-center filter brightness-[0.82] contrast-[1.05] transition-transform duration-[7000ms] ease-out ${
-              activeHero === index ? "scale-105" : "scale-100"
+    <section className="relative z-0 h-[86vh] sm:h-[88vh] min-h-[580px] max-h-[880px] overflow-hidden bg-[#141210]">
+      {currentSlides.map((slide, index) => {
+        const isActive = activeHero === index;
+
+        return (
+          <div
+            key={`${isMobile ? 'mob' : 'desk'}-${slide.id}`}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              isActive ? "opacity-100 z-10 pointer-events-auto" : "opacity-0 z-0 pointer-events-none"
             }`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/30"></div>
-          <div className="absolute inset-0 bg-[#3F2B20]/15 mix-blend-color"></div>
+          >
+            {/* Background Image with Slow Luxury Zoom */}
+            <img
+              src={isMobile && slide.mobileImage ? slide.mobileImage : slide.image}
+              alt={slide.title}
+              className={`w-full h-full object-cover object-top md:object-center filter brightness-[0.8] contrast-[1.04] transition-transform duration-[6500ms] ease-out ${
+                isActive ? "scale-105" : "scale-100"
+              }`}
+            />
 
-          <div className="absolute inset-0 flex items-center">
-            <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full text-white">
-              <div className="max-w-2xl space-y-4">
-                <div className="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-[#FAF7F2] text-[11px] font-mono tracking-widest uppercase">
-                  <Sparkles className="w-3.5 h-3.5 text-[#F5E5DC]" />
-                  <span>{slide.tag}</span>
-                </div>
+            {/* Editorial Vignette & Top Header Contrast Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/45 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent pointer-events-none" />
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif tracking-tight leading-[1.15] text-white drop-shadow-sm font-light">
-                  {slide.title}
-                </h1>
+            {/* Editorial Content */}
+            <div className="absolute inset-0 flex items-end md:items-center pb-20 md:pb-0 pt-20">
+              <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 w-full text-white">
+                <div className="max-w-xl space-y-5">
+                  {/* Minimalist Branded Eyebrow Tag */}
+                  <div className="inline-flex items-center space-x-2.5">
+                    <span className="w-6 h-[1px] bg-[#E3C7B8]" />
+                    <span className="text-[#F5E5DC] text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase">
+                      {slide.tag}
+                    </span>
+                  </div>
 
-                <p className="text-white/80 text-sm sm:text-base font-light max-w-lg leading-relaxed">
-                  {slide.subtitle}
-                </p>
+                  {/* Luxury Serif Headline */}
+                  <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-serif tracking-[-0.01em] leading-[1.1] text-[#FAF7F2] font-light">
+                    {slide.title}
+                  </h1>
 
-                <div className="pt-4 flex flex-wrap gap-4 items-center">
-                  <button
-                    onClick={() => {
-                      document.getElementById("product-showcase")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="px-8 py-3.5 bg-[#FAF7F2] text-[#1A1A1A] font-medium text-xs tracking-widest uppercase rounded-sm hover:bg-[#F5E5DC] transition-all transform hover:-translate-y-0.5 shadow-xl flex items-center group"
-                  >
-                    <span>{slide.ctaPrimary}</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition duration-200" />
-                  </button>
+                  {/* Refined Editorial Description */}
+                  <p className="text-[#FAF7F2]/80 text-xs sm:text-[15px] font-light max-w-md leading-[1.75] tracking-wide">
+                    {slide.subtitle}
+                  </p>
 
-                  <button
-                    onClick={() => {
-                      document.getElementById("fabric-story")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="px-7 py-3.5 bg-transparent border border-white/50 text-white font-medium text-xs tracking-widest uppercase rounded-sm hover:border-white hover:bg-white/10 transition backdrop-blur-sm"
-                  >
-                    {slide.ctaSecondary}
-                  </button>
+                  {/* Branded Luxury CTA Buttons */}
+                  <div className="pt-3 flex flex-wrap items-center gap-3.5 sm:gap-5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        document.getElementById("product-showcase")?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="px-7 sm:px-9 py-3.5 sm:py-4 bg-[#FAF7F2] text-[#1A1A1A] font-medium text-[11px] tracking-[0.22em] uppercase hover:bg-[#EED9CE] transition-all duration-300 flex items-center group cursor-pointer shadow-lg"
+                    >
+                      <span>{slide.ctaPrimary}</span>
+                      <ArrowRight className="w-3.5 h-3.5 ml-2.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        document.getElementById("fabric-story")?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="px-6 sm:px-8 py-3.5 sm:py-4 bg-black/25 backdrop-blur-md border border-white/35 text-[#FAF7F2] font-medium text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-[#1A1A1A] hover:border-white transition-all duration-300 cursor-pointer"
+                    >
+                      {slide.ctaSecondary}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
 
-      <div className="absolute bottom-10 right-6 sm:right-12 z-20 flex items-center space-x-3">
-        <button
-          onClick={() => setActiveHero((prev) => (prev - 1 + slides.length) % slides.length)}
-          className="w-11 h-11 rounded-full border border-white/40 bg-black/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition"
-          aria-label="Previous Slide"
-        >
-          <ChevronLeft className="w-5 h-5" />
-        </button>
-        <button
-          onClick={() => setActiveHero((prev) => (prev + 1) % slides.length)}
-          className="w-11 h-11 rounded-full border border-white/40 bg-black/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition"
-          aria-label="Next Slide"
-        >
-          <ChevronRight className="w-5 h-5" />
-        </button>
-      </div>
-
-      <div className="absolute bottom-10 left-6 sm:left-12 z-20 flex items-center space-x-2">
-        {slides.map((_, idx) => (
+      {/* Minimalist Bottom Slide Indicators (No Arrows) */}
+      <div className="absolute bottom-7 sm:bottom-10 left-6 sm:left-10 lg:left-16 z-20 flex items-center space-x-2.5">
+        {currentSlides.map((_, idx) => (
           <button
             key={idx}
+            type="button"
             onClick={() => setActiveHero(idx)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              activeHero === idx ? "w-8 bg-white" : "w-2 bg-white/40 hover:bg-white/70"
+            className={`h-[2px] transition-all duration-500 cursor-pointer ${
+              activeHero === idx
+                ? "w-10 bg-[#FAF7F2]"
+                : "w-4 bg-white/35 hover:bg-white/65"
             }`}
-            aria-label={`Go to slide ${idx + 1}`}
+            aria-label={`Slide ${idx + 1}`}
           />
         ))}
       </div>
