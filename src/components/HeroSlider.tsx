@@ -15,28 +15,28 @@ interface HeroSliderProps {
 const MOBILE_SLIDES: ExtendedHeroSlide[] = [
   {
     id: 101,
-    tag: "",
-    title: "Sculpted Silence. Pure Form.",
-    subtitle: "Architectural silhouettes tailored in heavy combed French terry and raw organic cotton.",
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-    ctaPrimary: "Shop Collection",
-    ctaSecondary: "The Atelier"
+    tag: "New Article",
+    title: "Sculpted Form. Effortless Poise.",
+    subtitle: "Architectural silhouettes tailored from 280 GSM combed French terry and custom-milled organic cotton for an unmistakable drape.",
+    image: "https://images.pexels.com/photos/17783372/pexels-photo-17783372.jpeg",
+    ctaPrimary: "Explore Collection",
+    ctaSecondary: "View Lookbook"
   },
   {
     id: 102,
-    tag: "The Minimalist Edit",
-    title: "Effortless Everyday Luxury.",
-    subtitle: "Precision-cut essentials engineered for drape, breathability, and timeless wear.",
-    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85",
-    ctaPrimary: "Explore Capsule",
-    ctaSecondary: "Fabric Craft"
+    tag: "Signature",
+    title: "The Art of Quiet Luxury.",
+    subtitle: "Refined drop-shoulder proportions, tonal herringbone finishes, and a palette inspired by raw earth and warm stone.",
+    image: "https://images.pexels.com/photos/30725121/pexels-photo-30725121.jpeg",
+    ctaPrimary: "Explore Collection",
+    ctaSecondary: "The Fabric Craft"
   },
   {
     id: 103,
-    tag: "Limited Release",
-    title: "Monochrome & Earth Tones.",
-    subtitle: "Small-batch garments crafted with custom-milled fabrics and refined detailing.",
-    image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+    tag: "Permanent Wardrobe",
+    title: "Timeless Essentials, Perfected.",
+    subtitle: "Small-batch everyday staples engineered for enduring structure, breathability, and softness that deepens with every wear.",
+    image: "https://images.pexels.com/photos/15624585/pexels-photo-15624585.jpeg",
     ctaPrimary: "Discover Now",
     ctaSecondary: "Lookbook"
   }

@@ -5,57 +5,57 @@ export const FREE_SHIPPING_THRESHOLD = 1999;
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 1,
-    tag: "Autumn / Winter '26 Capsule",
-    title: "Sculpted Architecture. Heavyweight Touch.",
-    subtitle: "Engineered from 280 GSM combed French terry and custom milled long-staple cotton for effortless drape.",
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=80",
-    ctaPrimary: "Explore Capsule",
+    tag: "New Article",
+    title: "Sculpted Form. Effortless Poise.",
+    subtitle: "Architectural silhouettes tailored from 280 GSM combed French terry and custom-milled organic cotton for an unmistakable drape.",
+    image: "https://images.pexels.com/photos/11215199/pexels-photo-11215199.jpeg",
+    ctaPrimary: "Explore Collection",
     ctaSecondary: "View Lookbook"
   },
   {
     id: 2,
-    tag: "Signature Drop No. 04",
-    title: "Quiet Luxury for Modern Silhouettes",
-    subtitle: "Precision dropped-shoulders, reinforced herringbone collars, and deep earth-toned palettes.",
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80",
-    ctaPrimary: "Shop Oversized",
-    ctaSecondary: "The Fabric Story"
+    tag: "Signature",
+    title: "The Art of Quiet Luxury.",
+    subtitle: "Refined drop-shoulder proportions, tonal herringbone finishes, and a palette inspired by raw earth and warm stone.",
+    image: "https://images.pexels.com/photos/15544302/pexels-photo-15544302.jpeg",
+    ctaPrimary: "Shop collection",
+    ctaSecondary: "The Fabric craft"
   },
   {
     id: 3,
-    tag: "The Tailored Edit",
-    title: "Minimalist Essentials Re-Imagined",
-    subtitle: "Bespoke high-density basics designed to survive 100+ wash cycles without shape distortion.",
-    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=80",
+    tag: "Permanent Wardrobe",
+    title: "Timeless Essentials, Perfected.",
+    subtitle: "Small-batch everyday staples engineered for enduring structure, breathability, and softness that deepens with every wear.",
+    image: "https://images.pexels.com/photos/12083034/pexels-photo-12083034.jpeg",
     ctaPrimary: "Discover Essentials",
-    ctaSecondary: "Read Craft Notes"
+    ctaSecondary: "Our Philosophy"
   }
 ];
 
 export const CATEGORIES: Category[] = [
   {
-    title: "Heavyweight Tees",
-    subtitle: "240 GSM Pre-Shrunk",
-    count: "18 Styles",
-    image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80"
+    title: " Winter Collection.",
+    subtitle: "Heavyweight Fleece & Outerwear",
+    count: "",
+    image: "https://images.pexels.com/photos/5319570/pexels-photo-5319570.jpeg"
   },
   {
-    title: "Oversized Hoodies",
-    subtitle: "420 GSM French Terry",
-    count: "12 Styles",
-    image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80"
+    title: "Men's Collection.",
+    subtitle: "Tailored Silhouettes & Everyday Essentials",
+    count: "",
+    image: "https://images.pexels.com/photos/16014544/pexels-photo-16014544.jpeg"
   },
   {
-    title: "Pleated & Cargo Pants",
-    subtitle: "Structured Twill Cotton",
-    count: "9 Styles",
-    image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80"
+    title: "Women's Collection.",
+    subtitle: "Refined Drape & Modern Form",
+    count: "",
+    image: "https://images.pexels.com/photos/27239705/pexels-photo-27239705.png"
   },
   {
-    title: "Minimal Knitwear",
-    subtitle: "Superfine Merino Blends",
-    count: "14 Styles",
-    image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"
+    title: "Accessories.",
+    subtitle: "Artisanal Leather & Signature Accents",
+    count: "",
+    image: "https://images.pexels.com/photos/16799713/pexels-photo-16799713.jpeg"
   }
 ];
 

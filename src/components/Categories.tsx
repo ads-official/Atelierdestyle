@@ -13,14 +13,14 @@ export const Categories: React.FC<CategoriesProps> = ({ categories }) => {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
         <div>
           <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#8C827A]">
-            Explore Categories
+             Categories
           </span>
           <h2 className="text-2xl sm:text-3xl font-serif text-[#1A1A1A] mt-2 font-normal">
-            Structured Everyday Silhouettes
+       Signature Silhouettes & Essentials
           </h2>
         </div>
         <p className="text-xs text-[#6F6760] max-w-md mt-2 md:mt-0 leading-relaxed font-light">
-          Every garment is constructed in bespoke small batches in Tirupur & Surat using high-density weaving techniques.
+          Designed for effortless daily dressing—combining architectural tailoring, natural fibres, and understated refinement.
         </p>
       </div>
 
@@ -47,7 +47,7 @@ export const Categories: React.FC<CategoriesProps> = ({ categories }) => {
               <p className="text-xs text-white/70 font-light mt-0.5">{cat.subtitle}</p>
 
               <div className="mt-4 flex items-center text-xs uppercase tracking-widest font-medium text-white/90 group-hover:text-white transition">
-                <span>Shop Collection</span>
+                <span>Collection</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1.5 transition duration-200" />
               </div>
             </div>
