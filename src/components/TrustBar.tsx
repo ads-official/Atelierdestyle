@@ -30,7 +30,7 @@ export const TrustBar: React.FC = () => {
                 Express Pan-India
               </h4>
               <p className="text-xs text-[#6F6760] font-light mt-0.5">
-                Air express delivery in 2-4 business days
+                Air express delivery in 5-7 business days
               </p>
             </div>
           </div>
@@ -41,10 +41,10 @@ export const TrustBar: React.FC = () => {
             </div>
             <div>
               <h4 className="text-xs uppercase tracking-wider font-semibold text-[#1A1A1A]">
-                240+ GSM Standard
+                QUALITY ASSURED CRAFT
               </h4>
               <p className="text-xs text-[#6F6760] font-light mt-0.5">
-                Small-batch artisanal precision guarantee
+                Checked for clean stitching and true-to-size comfort
               </p>
             </div>
           </div>
@@ -58,7 +58,7 @@ export const TrustBar: React.FC = () => {
                 COD & Instant UPI
               </h4>
               <p className="text-xs text-[#6F6760] font-light mt-0.5">
-                Encrypted checkout via Razorpay & PayU
+                Encrypted checkout via Credit Card, Debit Card & upi
               </p>
             </div>
           </div>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: "A modern e-commerce platform for style enthusiasts",
   icons: {
     icon: [
-      { url: "/ads.png", type: "image/png" },
+      { url: "/favicon.png", type: "image/png" },
     ],
     shortcut: "/favicon.png",
     apple: "/favicon.png",
